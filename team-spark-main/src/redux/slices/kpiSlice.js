@@ -10,7 +10,7 @@ const initialState = {
       id: 1,
       name: "Natalie Gibson", 
       role: "UI/UX Designer", 
-      time: "1:30 - 1:30", 
+      time: "1.30 - 1.30", 
       initials: "NG",
       date: "2025-11-28"
     },
@@ -18,7 +18,7 @@ const initialState = {
       id: 2,
       name: "Peter Piperg", 
       role: "Web Designer", 
-      time: "9:00 - 1:30", 
+      time: "9.00 - 1.30", 
       initials: "PP",
       date: "2025-11-28"
     },

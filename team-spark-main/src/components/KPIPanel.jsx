@@ -43,7 +43,7 @@ export const KPIPanel = () => {
 
       <Card className="shadow-card">
         <CardContent className="p-6">
-          <h3 className="text-lg font-semibold mb-4">Upcomming Interviews</h3>
+          <h3 className="text-lg font-semibold mb-4">Upcoming Interviews</h3>
           {upcomingInterviews.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-8">
               No upcoming interviews
