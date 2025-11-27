@@ -16,52 +16,28 @@ export const Dashboard = () => {
     <div className="flex min-h-screen w-full bg-background">
       <Sidebar />
 
-      {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col min-w-0">
         <Header />
         
-        <main className="flex-1 p-6 lg:p-8">
-          {isTeamLead ? (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Analytics Section */}
-              <div className="lg:col-span-8 space-y-6">
-                <EmployeeChart />
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <AvailabilityTiles />
-                  <EmployeeDonutChart />
-                </div>
-
-                {/* Team Lead View */}
-                <TeamLeadView />
+        <main className="flex-1 p-4 lg:p-6 xl:p-8 overflow-x-hidden">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-6">
+            <div className="xl:col-span-8 space-y-4 lg:space-y-6">
+              <EmployeeChart />
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
+                <AvailabilityTiles />
+                <EmployeeDonutChart />
               </div>
 
-              {/* Right Panel */}
-              <div className="lg:col-span-4">
+              {isTeamLead ? <TeamLeadView /> : <TeamMemberView />}
+            </div>
+
+            <div className="xl:col-span-4">
+              <div className="xl:sticky xl:top-24">
                 <KPIPanel />
               </div>
             </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Analytics Section for Member */}
-              <div className="lg:col-span-8 space-y-6">
-                <EmployeeChart />
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <AvailabilityTiles />
-                  <EmployeeDonutChart />
-                </div>
-
-                {/* Team Member View */}
-                <TeamMemberView />
-              </div>
-
-              {/* Right Panel */}
-              <div className="lg:col-span-4">
-                <KPIPanel />
-              </div>
-            </div>
-          )}
+          </div>
         </main>
       </div>
     </div>
