@@ -1,15 +1,15 @@
 import { useSelector } from 'react-redux';
 import { Card, CardContent } from "./ui/card";
-import { CheckCircle2, Clock, XCircle, FileText } from "lucide-react";
+import { CheckSquare, Clock, Ban, FileEdit } from "lucide-react";
 
 export const AvailabilityTiles = () => {
   const availability = useSelector((state) => state.analytics.availability);
   
   const tiles = [
-    { icon: CheckCircle2, label: "Attendance", value: availability.attendance, color: "text-status-working", key: "attendance" },
-    { icon: Clock, label: "Late Coming", value: availability.lateComing, color: "text-status-break", key: "lateComing" },
-    { icon: XCircle, label: "Absent", value: availability.absent, color: "text-destructive", key: "absent" },
-    { icon: FileText, label: "Leave Apply", value: availability.leaveApply, color: "text-primary", key: "leaveApply" },
+    { icon: CheckSquare, label: "Attendance", value: availability.attendance, bgColor: "bg-blue-50", iconColor: "text-blue-500", key: "attendance" },
+    { icon: Clock, label: "Late Coming", value: availability.lateComing, bgColor: "bg-purple-50", iconColor: "text-purple-500", key: "lateComing" },
+    { icon: Ban, label: "Absent", value: availability.absent, bgColor: "bg-gray-50", iconColor: "text-gray-500", key: "absent" },
+    { icon: FileEdit, label: "Leave Apply", value: availability.leaveApply, bgColor: "bg-pink-50", iconColor: "text-pink-500", key: "leaveApply" },
   ];
 
   return (
@@ -20,11 +20,13 @@ export const AvailabilityTiles = () => {
           {tiles.map((tile) => (
             <div 
               key={tile.key}
-              className="p-4 rounded-lg bg-muted hover-lift cursor-pointer"
+              className={`p-4 rounded-xl ${tile.bgColor} hover-lift cursor-pointer`}
             >
-              <tile.icon className={`w-6 h-6 mb-2 ${tile.color}`} />
-              <p className="text-2xl font-bold mb-1">{String(tile.value).padStart(2, '0')}</p>
-              <p className="text-sm text-muted-foreground">{tile.label}</p>
+              <div className={`w-10 h-10 rounded-lg ${tile.bgColor} flex items-center justify-center mb-3`}>
+                <tile.icon className={`w-5 h-5 ${tile.iconColor}`} />
+              </div>
+              <p className="text-sm text-muted-foreground mb-1">{tile.label}</p>
+              <p className="text-xl font-bold">{tile.value}</p>
             </div>
           ))}
         </div>

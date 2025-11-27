@@ -8,34 +8,18 @@ const initialState = {
   upcomingInterviews: [
     { 
       id: 1,
-      name: "Sarah Williams", 
-      role: "Senior Developer", 
-      time: "10:00 AM", 
-      initials: "SW",
+      name: "Natalie Gibson", 
+      role: "UI/UX Designer", 
+      time: "1:30 - 1:30", 
+      initials: "NG",
       date: "2025-11-28"
     },
     { 
       id: 2,
-      name: "Michael Chen", 
-      role: "UX Designer", 
-      time: "11:30 AM", 
-      initials: "MC",
-      date: "2025-11-28"
-    },
-    { 
-      id: 3,
-      name: "Emily Davis", 
-      role: "Product Manager", 
-      time: "2:00 PM", 
-      initials: "ED",
-      date: "2025-11-28"
-    },
-    { 
-      id: 4,
-      name: "James Wilson", 
-      role: "Data Analyst", 
-      time: "3:30 PM", 
-      initials: "JW",
+      name: "Peter Piperg", 
+      role: "Web Designer", 
+      time: "9:00 - 1:30", 
+      initials: "PP",
       date: "2025-11-28"
     },
   ]
