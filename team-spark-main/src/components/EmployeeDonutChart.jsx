@@ -33,7 +33,6 @@ const renderActiveShape = (props) => {
 };
 
 export const EmployeeDonutChart = () => {
-  const dispatch = useDispatch();
   const employeeStats = useSelector((state) => state.analytics.employeeStats);
   const [activeIndex, setActiveIndex] = useState(-1);
   
